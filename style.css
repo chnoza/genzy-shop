@@ -27,3 +27,73 @@ form{display:grid;gap:12px;font-size:13px}input,textarea{display:block;width:100
 .curtain{position:fixed;inset:0;z-index:15;background:var(--c);border-block:4px solid var(--r);pointer-events:none;transform:translateY(105%)}.curtain.go{animation:wipe .7s}@keyframes wipe{0%{transform:translateY(100%)}45%,55%{transform:none}100%{transform:translateY(-105%)}}
 @media(max-width:750px){.menu{display:block}nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--k);padding:20px;flex-direction:column}nav.show{display:flex}.logo{font-size:23px}.logo span{display:none}.tools button{padding:8px}.hero{grid-template-columns:1fr}.hero h1{font-size:27vw}.heroVisual{min-height:300px}.categories{grid-template-columns:1fr 1fr}.category{height:170px}.category:first-child{grid-column:1/-1}.category:nth-child(2){margin:0}.products{grid-template-columns:1fr 1fr;gap:10px}.product:nth-child(even){margin-top:28px}.section{padding:55px 4vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;translate:0}}
+/* === MOBILE-ONLY POLISH & FPS FIX (PC UNCHANGED) === */
+@media (max-width: 768px) {
+  /* Stop stacking multiple full-screen GPU layers */
+  html:before,
+  body:after,
+  .heroVisual:after {
+    display: none !important;
+  }
+
+  /* Remove heavy blur over video/popups on phones */
+  .category,
+  .y2k-win {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(16, 16, 20, 0.9) !important;
+  }
+
+  /* Pause continuous hero/star/EQ loops on small screens */
+  .y2k-stack,
+  .heroStar,
+  .y2k-eq span,
+  .glitch {
+    animation: none !important;
+  }
+
+  /* Keep Y2K windows inside narrow viewports without clipping */
+  .heroVisual {
+    min-height: 280px !important;
+    overflow: hidden !important;
+  }
+  .y2k-stack {
+    width: min(300px, 92vw) !important;
+    height: 255px !important;
+  }
+  .win-back {
+    width: 82% !important;
+    transform: rotate(1.5deg) !important;
+  }
+  .win-main {
+    width: 90% !important;
+    bottom: 4px !important;
+    transform: rotate(-1deg) !important;
+  }
+  .y2k-body {
+    padding: 12px !important;
+  }
+  .heroStar {
+    width: 46px !important;
+    height: 46px !important;
+  }
+  .y2k-sticker {
+    right: 2px !important;
+    bottom: 0 !important;
+    font-size: 12px !important;
+    padding: 4px 10px !important;
+  }
+
+  /* Prevent staggered margins from creating awkward gaps/overflow */
+  .categories {
+    gap: 12px !important;
+  }
+  .category {
+    height: auto !important;
+    min-height: 118px !important;
+    margin-top: 0 !important;
+  }
+  .product:nth-child(even) {
+    margin-top: 0 !important;
+  }
+}
