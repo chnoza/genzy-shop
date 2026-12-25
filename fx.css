@@ -436,3 +436,24 @@ h2.in-view { animation: hit .5s steps(5); }
   margin-bottom: 0;
   filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.9));
 }
+@media (max-width: 768px) {
+  /* Stop the whole page from wobbling left/right while scrolling */
+  html,
+  body,
+  main {
+    overflow-x: hidden !important;
+  }
+
+  /* Kill all shaking / slamming / floating text & card animations */
+  .glitch,
+  h2.in-view,
+  .y2k-stack,
+  .heroStar,
+  .heroPic,
+  .y2k-eq span,
+  .bootStar {
+    animation: none !important;
+    transform: none !important;
+    text-shadow: none !important;
+  }
+}
