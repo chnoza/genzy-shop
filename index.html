@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GENZY SHOP — متجر الملابس</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<video class="bgVideo" autoplay loop muted playsinline preload="metadata" aria-hidden="true">
+  <source src="images/bg-loop.mp4" type="video/mp4">
+</video>
+<div class="announcement">شحن إلى جميع الولايات — مرحباً بك في متجرنا</div>
+<header class="header">
+  <button class="menu" id="menuBtn" aria-label="القائمة">☰</button>
+  <a class="logo" href="#">GENZY<span> SHOP</span></a>
+  <nav id="nav"><a href="#shop">تسوق الآن</a><a href="#categories">الأقسام</a><a href="#about">من نحن</a></nav>
+  <div class="tools"><button id="wishOpen" aria-label="المفضلة">♡ <b id="wishCount">0</b></button><button id="cartOpen">السلة <b id="cartCount">0</b></button></div>
+</header>
+<main>
+<section class="hero">
+  <div><h1 class="chrome"><span class="glitch">AFTER<br>DARK</span></h1><h2>اكتشف أسلوبك. ارتدِ ما يشبهك.</h2><p>قطع مختارة لتعبّر عن شخصيتك، كل يوم.</p><a class="primary" href="#shop">تسوق المجموعة</a></div>
+<div class="heroVisual"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="#777"><circle cx="100" cy="120" r="80"/><circle cx="100" cy="120" r="55" stroke-dasharray="2 5"/><path d="M0 120H200M100 0V260"/></g><path fill="#101010" stroke="#B5B5B5" d="M75 55Q100 30 125 55L165 80L185 180L158 188L145 125V220H55V125L42 188L15 180L35 80Z"/></svg></div></section>
+<section class="ticker"><span>YOUR STYLE • YOUR RULES • NEW ARRIVALS • YOUR STYLE • YOUR RULES • NEW ARRIVALS • </span></section>
+<section data-r id="categories" class="section">
+  <div class="sectionHead"><div><p class="eyebrow">FIND YOUR FIT</p><h2 class="chrome">تسوّق حسب القسم</h2></div></div>
+  <div class="categories">
+    <a href="#shop" data-filter="تيشيرتات" class="category cat1"><span>01 / TOPS</span><strong>تيشيرتات</strong></a>
+    <a href="#shop" data-filter="سراويل" class="category cat2"><span>02 / BOTTOMS</span><strong>سراويل</strong></a>
+    <a href="#shop" data-filter="هوديز" class="category cat3"><span>03 / LAYERS</span><strong>هوديز</strong></a>
+  </div>
+</section>
+<section data-r id="shop" class="section">
+  <div class="sectionHead"><div><p class="eyebrow">THE LATEST</p><h2 class="chrome">أحدث المنتجات</h2></div><button class="textButton" id="allProducts">عرض الكل ←</button></div>
+  <div class="filters"><button class="filter active" data-filter="الكل">الكل</button><button class="filter" data-filter="تيشيرتات">تيشيرتات</button><button class="filter" data-filter="سراويل">سراويل</button><button class="filter" data-filter="هوديز">هوديز</button></div>
+  <div class="products" id="products"></div>
+</section>
+<section class="promo" data-r><p class="eyebrow">MADE FOR YOUR EVERYDAY</p><h2 class="chrome">أسلوبك، بطريقتك.</h2><p>اكتشف القطع الجديدة واختر ما يناسبك.</p><a class="lightButton" href="#shop">اكتشف المنتجات</a></section>
+<section data-r id="about" class="about section"><p class="eyebrow">ABOUT THE BRAND</p><h2 class="chrome">ملابس تعبّر عنك،<br>بدون قواعد.</h2><p>أضف هنا قصة علامتك التجارية ورسالتك.</p></section>
+</main>
+<footer><a class="logo" href="#">GENZY<span> SHOP</span></a><p>© 2026 GENZY SHOP. جميع الحقوق محفوظة.</p><a href="#shop">العودة إلى التسوق ↑</a><p dir="ltr" style="width:100%;order:4;text-align:center;font-family:var(--o);margin:0">made by AHIxSAMA</p></footer>
+
+<dialog id="drawer"></dialog>
+<dialog id="detail"></dialog>
+<dialog id="checkout"><button data-close aria-label="إغلاق">✕</button><h2>معلومات التوصيل</h2>
+<form id="orderForm">
+<label>الاسم واللقب<input name="name" required autocomplete="name"></label>
+<label>رقم الهاتف<input name="phone" type="tel" required placeholder="05 / 06 / 07"></label>
+<label>الولاية<input name="wilaya" required></label>
+<label>البلدية<input name="city" required></label>
+<label>العنوان<textarea name="address" required></textarea></label>
+<p class="note" id="note" role="alert"></p>
+<button class="primary full">تأكيد الطلب</button>
+</form></dialog>
+<div class="curtain"></div>
+<script src="script.js"></script>
+<script src="fx.js"></script>
+</body></html>
